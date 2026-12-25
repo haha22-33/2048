@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="2048">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="apple-touch-icon.png">
 <title>2048</title>
+<link rel="apple-touch-icon" href="IMG_8230.PNG">
+<link rel="icon" href="IMG_8230.PNG">
+<meta name="theme-color" content="#ffffff">
 <meta name="claude:search" content="清爽暖色系的貓咪版 2048 數字合併益智遊戲。滑動或用方向鍵合併方塊，每個數字是一種貓的毛色，棋盤上緣有一隻奶牛貓探頭看你玩，大數字合併會開心。點貓會冒愛心。自動存進度與最高分。Cat themed 2048 sliding tile puzzle game.">
 <style>
 /* 數字 Fredoka、中文 Noto Sans TC，SIL Open Font License 1.1，只留用到的字；改文字時要重做字型 */
@@ -348,6 +349,7 @@ document.addEventListener('touchmove', e => { if (e.cancelable) e.preventDefault
 addEventListener('pagehide', () => { flush(); save(); });
 
 if (!load()) newGame();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>
